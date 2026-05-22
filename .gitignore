@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.egg-info/
+# Don't commit the large raw NGSIM CSV
+data/NGSIM_US101.csv
+data/trajectories-*.csv
+.DS_Store

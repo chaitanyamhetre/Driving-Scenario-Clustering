@@ -1,0 +1,72 @@
+{
+  "kmeans": {
+    "silhouette": 0.3093,
+    "calinski_harabasz": 3338.87,
+    "davies_bouldin": 1.248,
+    "n_clusters": 3,
+    "n_noise": 0,
+    "best_k": 3,
+    "elbow": [
+      {
+        "k": 3,
+        "inertia": 81980.24782161704,
+        "silhouette": 0.30930181575613963
+      },
+      {
+        "k": 4,
+        "inertia": 69876.4452475535,
+        "silhouette": 0.1856261684172356
+      },
+      {
+        "k": 5,
+        "inertia": 60252.51234144138,
+        "silhouette": 0.20887295185341373
+      },
+      {
+        "k": 6,
+        "inertia": 54524.65849170484,
+        "silhouette": 0.20975744769314852
+      },
+      {
+        "k": 7,
+        "inertia": 50354.257736995176,
+        "silhouette": 0.19106252561852632
+      },
+      {
+        "k": 8,
+        "inertia": 46941.6090756788,
+        "silhouette": 0.19395485107090824
+      },
+      {
+        "k": 9,
+        "inertia": 44329.20072187236,
+        "silhouette": 0.1803137294903443
+      },
+      {
+        "k": 10,
+        "inertia": 42435.98707435003,
+        "silhouette": 0.1828233571395086
+      },
+      {
+        "k": 11,
+        "inertia": 40687.70007816663,
+        "silhouette": 0.17276575329016453
+      }
+    ]
+  },
+  "dbscan": {
+    "silhouette": 0.2517,
+    "calinski_harabasz": 1917.44,
+    "davies_bouldin": 1.4969,
+    "n_clusters": 2,
+    "n_noise": 2805,
+    "best_eps": 0.658
+  },
+  "agglomerative": {
+    "silhouette": 0.2551,
+    "calinski_harabasz": 2974.51,
+    "davies_bouldin": 1.4711,
+    "n_clusters": 3,
+    "n_noise": 0
+  }
+}
