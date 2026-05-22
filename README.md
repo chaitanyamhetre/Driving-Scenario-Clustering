@@ -11,7 +11,7 @@
 
 ## Overview
 
-Modern ADAS and automated driving validation requires a **data-driven scenario catalog** — a structured, machine-readable inventory of real-world driving situations derived from fleet or naturalistic data. This project builds exactly that from the publicly available **NGSIM US Highway 101** dataset using unsupervised clustering.
+Modern ADAS and automated driving validation requires a **data-driven scenario catalog** - a structured, machine-readable inventory of real-world driving situations derived from fleet or naturalistic data. This project builds exactly that from the publicly available **NGSIM US Highway 101** dataset using unsupervised clustering.
 
 The pipeline:
 1. Loads raw NGSIM frame-level trajectory data (10 Hz, ~110 k vehicle tracks)
@@ -33,12 +33,12 @@ The pipeline:
 
 | Column | Unit | Description |
 |---|---|---|
-| `Vehicle_ID` | — | Unique vehicle identifier |
-| `Frame_ID` | — | 10 Hz frame index |
+| `Vehicle_ID` | - | Unique vehicle identifier |
+| `Frame_ID` | - | 10 Hz frame index |
 | `v_Vel` | ft/s | Instantaneous speed |
 | `v_Acc` | ft/s² | Longitudinal acceleration |
 | `Lane_ID` | 1–6 | Lane number (1 = leftmost) |
-| `Preceding` | — | ID of lead vehicle |
+| `Preceding` | - | ID of lead vehicle |
 | `Space_Headway` | ft | Distance to lead vehicle |
 | `Time_Headway` | s | Time gap to lead vehicle |
 | `v_Class` | 1/2/3 | Motorcycle / Auto / Truck |
@@ -56,13 +56,13 @@ Each 5-second window is summarised into 8 features:
 | Feature | Description |
 |---|---|
 | `v_mean_mps` | Mean speed (converted to m/s) |
-| `v_std_mps` | Speed standard deviation — captures stop-and-go |
+| `v_std_mps` | Speed standard deviation - captures stop-and-go |
 | `v_cv` | Coefficient of variation of speed |
-| `long_acc_rms` | RMS longitudinal acceleration — braking/acceleration intensity |
-| `max_decel` | Maximum deceleration — emergency braking indicator |
+| `long_acc_rms` | RMS longitudinal acceleration - braking/acceleration intensity |
+| `max_decel` | Maximum deceleration - emergency braking indicator |
 | `n_lane_changes` | Number of lane-change events in the window |
 | `ttc_min_s` | Minimum time-to-collision proxy (from `Time_Headway`) |
-| `safety_index` | `ttc_min / (long_acc_rms + ε)` — composite risk proxy |
+| `safety_index` | `ttc_min / (long_acc_rms + ε)` - composite risk proxy |
 
 ---
 
@@ -74,7 +74,7 @@ Clusters are automatically labelled using centroid-based heuristics:
 |---|---|---|---|---|
 | `highway_freeflow` | high | low | high | none |
 | `highway_congestion` | medium | medium | medium | none |
-| `stop_and_go` | — | medium | very low | none |
+| `stop_and_go` | - | medium | very low | none |
 | `lane_change_safe` | high | low | medium | ≥1 |
 | `lane_change_critical` | low | medium | medium | ≥1 |
 | `cut_in_or_tailgate` | low | high | medium | none |
@@ -149,7 +149,7 @@ pip install -r requirements.txt
 #     → download NGSIM_US101.csv, place in data/
 python src/load_ngsim.py --csv data/NGSIM_US101.csv
 
-# 2b. Run demo (no download needed — synthetic NGSIM-like data)
+# 2b. Run demo (no download needed - synthetic NGSIM-like data)
 python src/load_ngsim.py --demo
 
 # 3. Cluster
@@ -177,7 +177,7 @@ jupyter notebook notebooks/analysis.ipynb
 | **Agglomerative** | Reveals hierarchical structure: all braking scenarios as sub-clusters of a broader "deceleration" parent |
 
 ### Silhouette-based k selection
-Rather than fixing `k` manually, the pipeline sweeps `k ∈ [3, 11]` and picks the value maximising average silhouette — applicable when no ground-truth labels exist, which is the standard case for fleet data.
+Rather than fixing `k` manually, the pipeline sweeps `k ∈ [3, 11]` and picks the value maximising average silhouette - applicable when no ground-truth labels exist, which is the standard case for fleet data.
 
 ### Safety Index
 `safety_index = ttc_min / (long_acc_rms + ε)` is a scalar risk proxy per episode. Clusters with low safety index are prioritised for downstream validation test-case generation.
@@ -206,4 +206,4 @@ https://data.transportation.gov/Automobiles/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
